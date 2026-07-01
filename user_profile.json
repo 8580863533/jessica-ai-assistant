@@ -1,0 +1,18 @@
+{
+    "improvement_goals": "user_wants_to_help",
+    "name": "Piyush",
+    "project_details": "BTEC_CSC_AI",
+    "learn_from_data": "yes",
+    "talk_style": "friendly_and_jokingly",
+    "keep_answers_short": "true",
+    "token_limit": "50-100",
+    "about_gilli": "friendly_AI_assistant",
+    "tasks": "opening_apps,sending_messages,playing_music,setting_reminders,assisting_with_code,answering_questions",
+    "battleship_types": "10",
+    "current_mood": "curious",
+    "detailed_explanation": "your upcoming text",
+    "age": "unknown",
+    "project": "BTEC_CSC_AI",
+    "project_name": "BTEC_CSC_AI",
+    "conversation": "how are you"
+}

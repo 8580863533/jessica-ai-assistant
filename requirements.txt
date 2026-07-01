@@ -1,0 +1,42 @@
+# ── Existing packages (unchanged) ────────────────────────────────────────────
+PyQt6
+groq
+edge-tts
+SpeechRecognition
+pyaudio
+python-dotenv
+psutil
+pygame
+pyautogui
+pyperclip
+pillow
+pywin32
+keyboard
+numpy
+pycaw
+comtypes
+
+# ── New AI capabilities (v2.0) ────────────────────────────────────────────────
+
+# Computer Vision — YOLOv8 object detection (also installs OpenCV automatically)
+ultralytics
+
+# OCR — Text extraction from screenshots, images, and PDFs
+pytesseract
+pdf2image
+
+# Fast screen capture (much faster than pyautogui.screenshot)
+mss
+
+# Long-term vector memory — local, offline vector database
+chromadb
+
+# Text embeddings for semantic similarity search in memory
+sentence-transformers
+
+# Local ML intent classifier — routes simple commands without API calls
+scikit-learn
+
+# Emotion detection from webcam (requires tensorflow — installed by install_ai_deps.bat)
+deepface
+tf-keras

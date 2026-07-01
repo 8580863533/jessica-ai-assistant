@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# API Keys and secrets - NEVER commit these!
+.env
+
+# YOLOv8 model weights (large binary - download separately)
+*.pt
+
+# ChromaDB vector memory (local to each machine)
+data/memory/
+
+# Logs
+*.log
+clap_launcher.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temp speech files
+*.mp3
+gilli_speech.mp3
