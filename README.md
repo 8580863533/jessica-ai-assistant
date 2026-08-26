@@ -1,4 +1,4 @@
-# Jessica AI Assistant
+# Gilli AI Assistant
 
 A smart, voice-controlled Windows AI assistant powered by **Groq LLM (Llama 3.3 70B)** and **Whisper** speech recognition. Talks like a real person, controls your PC, opens apps, writes code - all by voice.
 
