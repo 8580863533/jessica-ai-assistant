@@ -1,0 +1,29 @@
+﻿name: Deploy Jessica AI Web App
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install streamlit groq edge-tts scikit-learn
+
+    - name: Verify Web App Syntax
+      run: |
+        python -m py_compile app.py
+        python -m py_compile main.py

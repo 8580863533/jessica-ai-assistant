@@ -1,8 +1,8 @@
-"""
-setup_startup.py — Windows Startup Registry Setup
-=================================================
-Creates a batch script in the Windows Startup folder pointing to Gilli's clap launcher.
-This ensures clap detection starts automatically when your laptop boots.
+﻿"""
+setup_startup.py — Windows Startup Setup
+=========================================
+Registers Gilli's background web server and clap launcher in the Windows Startup folder.
+Ensures your live web app and voice assistant start automatically when Windows boots.
 """
 
 import os
@@ -15,26 +15,24 @@ def register_startup():
         print(f"Error: Startup directory not found at {startup_dir}")
         return False
         
-    bat_path = os.path.join(startup_dir, "gilli_clap_launcher.bat")
-    launcher_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "clap_launcher.pyw"))
+    bat_path = os.path.join(startup_dir, "gilli_web_server.bat")
+    launcher_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "start_web_server.pyw"))
     
-    # Write the batch command
-    # pythonw is used to run the pyw script silently in the background
-    bat_content = f'@echo off\nstart "" "{sys.executable.replace("python.exe", "pythonw.exe")}" "{launcher_path}"\n'
+    pythonw = sys.executable.replace("python.exe", "pythonw.exe")
+    bat_content = f'@echo off\nstart "" "{pythonw}" "{launcher_path}"\n'
     
     try:
         with open(bat_path, "w", encoding="utf-8") as f:
             f.write(bat_content)
-        print(f"Successfully registered startup script at:\n{bat_path}")
+        print(f"Successfully registered web server startup script at:\n{bat_path}")
         
-        # Launch it immediately so the user can test without restarting
-        print("Starting clap launcher background process now...")
+        print("Starting background web server now...")
         subprocess.Popen(
-            [sys.executable.replace("python.exe", "pythonw.exe"), launcher_path],
+            [pythonw, launcher_path],
             cwd=os.path.dirname(launcher_path),
             creationflags=subprocess.CREATE_NEW_PROCESS_GROUP
         )
-        print("Clap launcher is now active! Try clapping twice to wake Gilli.")
+        print("Jessica AI background web server is now active!")
         return True
     except Exception as e:
         print(f"Failed to set up startup shortcut: {e}")
