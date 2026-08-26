@@ -40,3 +40,6 @@ scikit-learn
 # Emotion detection from webcam (requires tensorflow — installed by install_ai_deps.bat)
 deepface
 tf-keras
+
+# Web Demo UI
+streamlit
