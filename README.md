@@ -1,6 +1,6 @@
 ﻿# Jessica AI Assistant
 
-[![Streamlit Web App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://jessica-ai-assistant.streamlit.app/)
+[![Streamlit Web App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://6499dc774b42e1.lhr.life)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
@@ -9,11 +9,11 @@
 
 ---
 
-## 🌐 Live Web Demo
+## 🌐 Live Web Demo & Voice Simulator
 
-Test Jessica AI Assistant (Gilli) directly in your browser without installing anything locally:
+Test Jessica AI Assistant (Gilli) directly online without installing anything:
 
-👉 **[Launch Live Web Demo (https://jessica-ai-assistant.streamlit.app)](https://jessica-ai-assistant.streamlit.app)**
+👉 **[Launch Live Web Demo (https://6499dc774b42e1.lhr.life)](https://6499dc774b42e1.lhr.life)**
 
 ---
 
@@ -67,21 +67,6 @@ Get a **free** Groq API key at: https://console.groq.com
 `ash
 python main.py
 `
-
----
-
-## ☁️ Deploying Your Own Web Demo
-
-To deploy your own live web demo on Streamlit Community Cloud for free:
-
-1. Fork or push this repository to your GitHub account.
-2. Go to **[share.streamlit.io](https://share.streamlit.io/)** and click **New app**.
-3. Select your repository jessica-ai-assistant and set **Main file path** to pp.py.
-4. Under **Advanced settings** -> **Secrets**, paste your Groq API key:
-   `	oml
-   GROQ_API_KEY = "your_groq_api_key_here"
-   `
-5. Click **Deploy**! Streamlit will build and publish your web app live.
 
 ---
 
