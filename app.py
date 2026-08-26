@@ -24,27 +24,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-st.markdown("""
-<style>
-    .stApp { background-color: #0e1117; }
-    .main-title {
-        font-size: 2.6rem; font-weight: 700;
-        background: linear-gradient(90deg, #4F46E5, #06B6D4);
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        margin-bottom: 0.2rem;
-    }
-    .sub-title { font-size: 1.1rem; color: #9CA3AF; margin-bottom: 1.5rem; }
-    .feature-card {
-        background-color: #1F2937; border-radius: 10px; padding: 1rem;
-        border: 1px solid #374151; margin-bottom: 0.8rem;
-    }
-    .tag-badge {
-        background-color: #312E81; color: #E0E7FF; padding: 2px 8px;
-        border-radius: 4px; font-size: 0.85rem; font-weight: 600;
-    }
-</style>
-""", unsafe_allow_html=True)
-
 async def generate_speech_file(text: str, voice: str = "en-US-JennyNeural") -> str:
     temp_dir = tempfile.gettempdir()
     output_path = os.path.join(temp_dir, "web_gilli_speech.mp3")
@@ -65,30 +44,30 @@ def get_audio_file(text: str) -> str:
 
 with st.sidebar:
     st.image("https://img.icons8.com/isometric/96/bot.png", width=70)
-    st.markdown("### **Jessica AI (Gilli)**")
-    st.markdown("Smart Voice and System AI Assistant")
+    st.title("Jessica AI (Gilli)")
+    st.write("Smart Voice & System AI Assistant")
     st.divider()
 
     selected_tab = st.radio(
         "Navigation",
-        ["Live AI Chat and Voice", "Local ML Intent Classifier", "Code Fixer and Debugger", "Skills and Capabilities"],
+        ["💬 Live AI Chat & Voice", "⚡ Local ML Intent Classifier", "💻 Code Fixer & Debugger", "📋 Skills & Capabilities"],
         index=0
     )
 
     st.divider()
-    st.caption("⚙️ **Engine**: Groq Llama 3.3 70B")
-    st.caption("🎙️ **Voice**: MS Edge TTS (Jenny)")
-    st.caption("🤖 **Repository**: [GitHub](https://github.com/8580863533/jessica-ai-assistant)")
+    st.caption("⚙️ Engine: Groq OpenAI GPT-OSS 120B")
+    st.caption("🎙️ Voice: MS Edge TTS (Jenny)")
+    st.caption("🤖 Repository: [GitHub](https://github.com/8580863533/jessica-ai-assistant)")
 
-st.markdown('<div class="main-title">🤖 Jessica AI Assistant (Gilli)</div>', unsafe_allow_html=True)
-st.markdown('<div class="sub-title">Interactive Live Web Demo & Voice Simulator</div>', unsafe_allow_html=True)
+st.title("🤖 Jessica AI Assistant (Gilli)")
+st.caption("Interactive Live Web Demo & Voice Simulator")
 
 if not os.environ.get("GROQ_API_KEY"):
-    st.warning("⚠️ GROQ_API_KEY is not set in environment settings. Please set it in Streamlit Secrets or .env file.")
+    st.warning("⚠️ GROQ_API_KEY is not set in environment settings.")
 
-if selected_tab == "Live AI Chat and Voice":
+if selected_tab == "💬 Live AI Chat & Voice":
     st.subheader("💬 Chat with Gilli")
-    st.write("Talk or type to test Gilli responses, system command tags, and voice synthesis live.")
+    st.write("Talk or type to test Gilli's responses, system command tags, and voice synthesis live.")
 
     if "messages" not in st.session_state:
         st.session_state.messages = [
@@ -101,7 +80,7 @@ if selected_tab == "Live AI Chat and Voice":
             if "audio" in msg and msg["audio"]:
                 st.audio(msg["audio"], format="audio/mp3")
 
-    user_query = st.chat_input("Ask Gilli anything (e.g., open chrome, fix my code, what can you do?)...")
+    user_query = st.chat_input("Ask Gilli anything (e.g., 'open chrome', 'fix my code', 'what can you do?')...")
 
     col1, col2, col3, col4 = st.columns(4)
     with col1:
@@ -144,7 +123,7 @@ if selected_tab == "Live AI Chat and Voice":
                         "audio": None
                     })
 
-elif selected_tab == "Local ML Intent Classifier":
+elif selected_tab == "⚡ Local ML Intent Classifier":
     st.subheader("⚡ Local ML Intent Classifier (Zero API Calls)")
     st.write("Gilli uses a local scikit-learn TF-IDF + Naive Bayes model to classify simple commands in < 1 millisecond, routing them directly without calling the Groq API.")
 
@@ -165,9 +144,9 @@ elif selected_tab == "Local ML Intent Classifier":
         if local_handled:
             st.success(f"✅ High confidence! '{sample_input}' would be executed instantly without sending data to the cloud.")
         else:
-            st.info(f"ℹ️ Complex/conversational query. '{sample_input}' is routed to Groq Llama 3.3 70B for full context processing.")
+            st.info(f"ℹ️ Complex/conversational query. '{sample_input}' is routed to Groq LLM API for full context processing.")
 
-elif selected_tab == "Code Fixer and Debugger":
+elif selected_tab == "💻 Code Fixer & Debugger":
     st.subheader("💻 AI Code Assistant & Debugger")
     st.write("Paste your broken code below and Gilli will debug, fix errors, and explain the solution.")
 
@@ -188,11 +167,11 @@ print(calculate_average([]))""",
         with st.spinner("Analyzing and fixing code..."):
             prompt = f"Fix this code and explain the fix concisely:\n`python\n{sample_code}\n`"
             response = generate_response(prompt)
-            st.markdown("### Gilli Solution:")
+            st.markdown("### Gilli's Solution:")
             st.markdown(response)
 
-elif selected_tab == "Skills and Capabilities":
-    st.subheader("📋 Gilli 27 Action Skills")
+elif selected_tab == "📋 Skills & Capabilities":
+    st.subheader("📋 Gilli's 27 Action Skills")
     st.write("Gilli features 27 built-in action skills spanning desktop control, system management, vision, and AI memory.")
 
     skills_data = [
@@ -207,9 +186,4 @@ elif selected_tab == "Skills and Capabilities":
     ]
 
     for title, desc, tag in skills_data:
-        st.markdown(f"""
-        <div class="feature-card">
-            <h4>{title} <span class="tag-badge">{tag}</span></h4>
-            <p style="color: #D1D5DB; margin-bottom: 0;">{desc}</p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.info(f"**{title}** ({tag})\n\n{desc}")

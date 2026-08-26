@@ -593,7 +593,7 @@ def generate_response(user_input: str) -> str:
 
     try:
         response = client.chat.completions.create(
-            model      = "llama-3.3-70b-versatile",
+            model      = "openai/gpt-oss-120b",
             messages   = conversation_history,
             max_tokens = 300,
             temperature= 0.6
@@ -631,7 +631,7 @@ def generate_response(user_input: str) -> str:
             conversation_history.append({"role": "user", "content": system_context})
 
             response2 = client.chat.completions.create(
-                model      = "llama-3.3-70b-versatile",
+                model      = "openai/gpt-oss-120b",
                 messages   = conversation_history,
                 max_tokens = 300,
                 temperature= 0.4

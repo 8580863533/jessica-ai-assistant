@@ -1,10 +1,10 @@
 ﻿# Jessica AI Assistant
 
-[![Streamlit Web App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://47ef714b71cab51f-47-15-177-58.serveousercontent.com)
+[![Streamlit Web App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://e56c911cb56212.lhr.life)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
-> A smart, voice-controlled Windows AI assistant powered by **Groq LLM (Llama 3.3 70B)** and **Whisper** speech recognition.
+> A smart, voice-controlled Windows AI assistant powered by **Groq LLM (Llama 3.3 70B / GPT-OSS 120B)** and **Whisper** speech recognition.
 > Talks like a real person, controls your PC, opens apps, writes code, and handles desktop tasks — all by voice.
 
 ---
@@ -13,7 +13,7 @@
 
 Test Jessica AI Assistant (Gilli) directly online without installing anything:
 
-👉 **[Launch Live Web Demo (https://47ef714b71cab51f-47-15-177-58.serveousercontent.com)](https://47ef714b71cab51f-47-15-177-58.serveousercontent.com)**
+👉 **[Launch Live Web Demo (https://e56c911cb56212.lhr.life)](https://e56c911cb56212.lhr.life)**
 
 ---
 
@@ -90,7 +90,7 @@ jessica-ai-assistant/
 
 | Component | Technology |
 |---|---|
-| Language Model | Groq API - Llama 3.3 70B Versatile |
+| Language Model | Groq API - OpenAI GPT-OSS 120B / Llama 3.3 70B |
 | Speech-to-Text | Groq Whisper Large v3 Turbo |
 | Text-to-Speech | Microsoft Edge TTS |
 | Web UI | Streamlit Framework |
