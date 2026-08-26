@@ -1,6 +1,6 @@
 ﻿# Jessica AI Assistant
 
-[![Streamlit Web App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://6499dc774b42e1.lhr.life)
+[![Streamlit Web App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://47ef714b71cab51f-47-15-177-58.serveousercontent.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
@@ -13,7 +13,7 @@
 
 Test Jessica AI Assistant (Gilli) directly online without installing anything:
 
-👉 **[Launch Live Web Demo (https://6499dc774b42e1.lhr.life)](https://6499dc774b42e1.lhr.life)**
+👉 **[Launch Live Web Demo (https://47ef714b71cab51f-47-15-177-58.serveousercontent.com)](https://47ef714b71cab51f-47-15-177-58.serveousercontent.com)**
 
 ---
 
