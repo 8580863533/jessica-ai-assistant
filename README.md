@@ -1,19 +1,45 @@
-﻿# Jessica AI Assistant
+﻿---
+title: Jessica AI Assistant
+emoji: 🤖
+colorFrom: indigo
+colorTo: cyan
+sdk: streamlit
+sdk_version: 1.62.0
+app_file: app.py
+pinned: false
+license: mit
+---
 
-[![Streamlit Web App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://e56c911cb56212.lhr.life)
+# Jessica AI Assistant
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Hugging Face Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Spaces-blue)](https://huggingface.co/spaces)
 
 > A smart, voice-controlled Windows AI assistant powered by **Groq LLM (Llama 3.3 70B / GPT-OSS 120B)** and **Whisper** speech recognition.
 > Talks like a real person, controls your PC, opens apps, writes code, and handles desktop tasks — all by voice.
 
 ---
 
-## 🌐 Live Web Demo & Voice Simulator
+## 🌐 24/7 Permanent Cloud Deployment (Hugging Face Spaces)
 
-Test Jessica AI Assistant (Gilli) directly online without installing anything:
+This repository is pre-configured to run 24/7 on Hugging Face Spaces so anyone can use it from any mobile phone or computer even when your laptop is turned off!
 
-👉 **[Launch Live Web Demo (https://e56c911cb56212.lhr.life)](https://e56c911cb56212.lhr.life)**
+### 🚀 1-Minute 24/7 Hugging Face Setup:
+
+1. Go to **[huggingface.co/new-space](https://huggingface.co/new-space)**
+2. Fill in:
+   - **Space name**: jessica-ai-assistant
+   - **License**: mit
+   - **Select the Space SDK**: **Streamlit**
+   - **Space visibility**: **Public**
+3. Click **Create Space**.
+4. In your new Space:
+   - Click **Files and versions** -> **Add file** -> **Repository sync** (or connect your GitHub repo 8580863533/jessica-ai-assistant).
+   - Go to **Settings** -> **Variables and secrets** -> **New secret**:
+     - Key: GROQ_API_KEY
+     - Value: your_groq_api_key_here
+5. Click **Save**! Your Space will build in ~30 seconds and run 24/7 permanently.
 
 ---
 

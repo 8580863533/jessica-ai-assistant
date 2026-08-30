@@ -9,6 +9,12 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from dotenv import load_dotenv
 load_dotenv()
 
+# Read API Key from environment or Streamlit / Hugging Face Secrets
+GROQ_KEY = os.environ.get("GROQ_API_KEY")
+if not GROQ_KEY and hasattr(st, "secrets") and "GROQ_API_KEY" in st.secrets:
+    GROQ_KEY = st.secrets["GROQ_API_KEY"]
+    os.environ["GROQ_API_KEY"] = GROQ_KEY
+
 try:
     from core.brain import generate_response
     from skills.intent_classifier import classify, should_handle_locally
@@ -18,7 +24,7 @@ except Exception as e:
 import edge_tts
 
 st.set_page_config(
-    page_title="Jessica AI Assistant - Live Demo",
+    page_title="Jessica AI Assistant - Live Cloud Demo",
     page_icon="🤖",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -45,7 +51,7 @@ def get_audio_file(text: str) -> str:
 with st.sidebar:
     st.image("https://img.icons8.com/isometric/96/bot.png", width=70)
     st.title("Jessica AI (Gilli)")
-    st.write("Smart Voice & System AI Assistant")
+    st.write("Smart 24/7 Voice & AI Assistant")
     st.divider()
 
     selected_tab = st.radio(
@@ -57,13 +63,14 @@ with st.sidebar:
     st.divider()
     st.caption("⚙️ Engine: Groq OpenAI GPT-OSS 120B")
     st.caption("🎙️ Voice: MS Edge TTS (Jenny)")
+    st.caption("☁️ Cloud Host: 24/7 Permanent Space")
     st.caption("🤖 Repository: [GitHub](https://github.com/8580863533/jessica-ai-assistant)")
 
 st.title("🤖 Jessica AI Assistant (Gilli)")
-st.caption("Interactive Live Web Demo & Voice Simulator")
+st.caption("Interactive 24/7 Cloud Web Demo & Voice Simulator")
 
-if not os.environ.get("GROQ_API_KEY"):
-    st.warning("⚠️ GROQ_API_KEY is not set in environment settings.")
+if not GROQ_KEY:
+    st.warning("⚠️ GROQ_API_KEY is not set in cloud settings. Please add GROQ_API_KEY under Hugging Face Space Secrets.")
 
 if selected_tab == "💬 Live AI Chat & Voice":
     st.subheader("💬 Chat with Gilli")
@@ -80,7 +87,7 @@ if selected_tab == "💬 Live AI Chat & Voice":
             if "audio" in msg and msg["audio"]:
                 st.audio(msg["audio"], format="audio/mp3")
 
-    user_query = st.chat_input("Ask Gilli anything (e.g., 'open chrome', 'fix my code', 'what can you do?')...")
+    user_query = st.chat_input("Ask Gilli anything (e.g., 'write python code', 'explain quantum computing', 'what can you do?')...")
 
     col1, col2, col3, col4 = st.columns(4)
     with col1:
